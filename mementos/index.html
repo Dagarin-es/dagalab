@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mementos · Lo que escuchas, ves y lees, convertido en recuerdos</title>
+<meta name="description" content="Podcasts, música, series, películas y libros en una app, con diario y resumen.">
+<link rel="canonical" href="https://dagalab.es/mementos/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Mementos · Lo que escuchas, ves y lees, convertido en recuerdos">
+<meta property="og:url" content="https://dagalab.es/mementos/">
+<meta property="og:image" content="https://dagalab.es/img/og.png">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>html{scroll-behavior:smooth}body{margin:0}</style>
+</head>
+<body>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.mm{--papel:#F7EFDF;--papel2:#EFE3CB;--carta:#FFFCF5;--tinta:#1C1A2B;--suave:#625D6E;--linea:#DCCDAE;--noche:#0C1122;--noche2:#161D36;--ambar:#F0B33C;--ambar-t:#8A5A00;--coral:#D9452F;--verde:#1F5F5B;--indigo:#3B4A9C;--foto:#FFFCF5;--sombra:0 14px 34px rgb(60 40 10/.18);
+ position:relative;overflow:hidden;background:var(--papel);color:var(--tinta);font:400 17px/1.65 Poppins,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mm[data-tema="oscuro"]{--papel:#10142A;--papel2:#151A34;--carta:#1B2140;--tinta:#F4EEDF;--suave:#B3AFC4;--linea:#2E3560;--ambar-t:#F5C563;--coral:#FF7B63;--verde:#6FC4B9;--indigo:#9FB0FF;--foto:#FBF6EA;--sombra:0 14px 34px rgb(0 0 0/.5)}
+.mm *{box-sizing:border-box}
+.mm img{max-width:100%;height:auto;display:block;border:0;box-shadow:none}
+.mm a{color:var(--indigo);text-decoration:none}
+.mm h1,.mm h2,.mm h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.08;letter-spacing:-.015em;margin:0 0 .5em;color:var(--tinta);text-transform:none}
+.mm h1{font-size:clamp(2.6rem,6.2vw,4.7rem)}
+.mm h2{font-size:clamp(2rem,4.4vw,3.2rem)}
+.mm h3{font-size:1.35rem}
+.mm p{margin:0 0 1rem}
+.mm ul{margin:0;padding:0;list-style:none}
+.mm .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.mm section{padding:92px 0;position:relative}
+.mm .mano{font-family:Caveat,cursive;font-weight:700;font-size:1.55rem;line-height:1.2;color:var(--coral);margin:0 0 .3rem;display:block}
+.mm .lead{font-size:1.13rem;color:var(--suave);max-width:640px}
+.mm .marca{background:linear-gradient(transparent 62%,rgb(240 179 60/.55) 62%,rgb(240 179 60/.55) 92%,transparent 92%);padding:0 .08em}
+/* nav */
+.mm nav{position:sticky;top:10px;z-index:50;display:flex;align-items:center;gap:6px;max-width:1140px;width:calc(100% - 20px);margin:10px auto 0;padding:8px 10px 8px 12px;border-radius:999px;background:color-mix(in srgb,var(--carta) 78%,transparent);backdrop-filter:blur(14px) saturate(1.6);-webkit-backdrop-filter:blur(14px) saturate(1.6);border:1px solid var(--linea);box-shadow:var(--sombra)}
+.mm nav .logo{display:flex;align-items:center;gap:10px;font:800 1.25rem Fraunces,serif;color:var(--tinta);margin-right:auto}
+.mm nav .logo img{width:36px;height:36px;border-radius:10px}
+.mm nav .links{display:flex}
+.mm nav .links a{padding:8px 12px;border-radius:999px;font-size:.9rem;font-weight:600;color:var(--tinta)}
+.mm nav .links a:hover{background:rgb(240 179 60/.25)}
+.mm .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;cursor:pointer;border:2px solid var(--ambar);background:var(--ambar);color:#1C1A2B;font:600 1rem Poppins,sans-serif;padding:13px 24px;border-radius:999px;line-height:1.2;transition:transform .15s}
+.mm a.btn{color:#1C1A2B}
+.mm .btn:hover{transform:translateY(-2px);color:#1C1A2B;background:var(--ambar)}
+.mm .btn.sec,.mm a.btn.sec{background:transparent;border-color:currentColor;color:var(--tinta)}
+.mm .btn.small{padding:8px 16px;font-size:.88rem}
+.mm .redondo{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--linea);background:var(--carta);color:var(--tinta);cursor:pointer;display:grid;place-items:center;padding:0;font-size:1rem}
+.mm .redondo:hover,.mm .redondo:focus{background:var(--carta);color:var(--tinta)}
+.mm #mmburger{display:none}
+/* polaroid */
+.mm .pola{background:var(--foto);color:#1C1A2B;padding:9px 9px 6px;border-radius:4px;box-shadow:var(--sombra);position:relative;margin:0;transform:rotate(var(--g,0deg));transition:transform .25s}
+.mm .pola img{width:100%;border-radius:2px}
+.mm .pola figcaption{font:700 1.25rem/1.15 Caveat,cursive;text-align:center;padding:7px 2px 3px;color:#1C1A2B}
+.mm .pola.cinta::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;transform:translateX(-50%) rotate(-3deg);background:rgb(240 179 60/.6);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+/* héroe */
+.mm .hero{padding:66px 0 40px}
+.mm a.daga{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:7px 16px 7px 10px;border-radius:999px;border:1px solid var(--linea);background:var(--carta);color:var(--tinta);font-size:.9rem;font-weight:500;line-height:1.2;text-decoration:none}
+.mm a.daga img{width:26px;height:26px;object-fit:contain;margin:0}
+.mm a.daga:hover,.mm a.daga:focus{border-color:var(--ambar);color:var(--tinta)}
+.mm .hero .g{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.mm .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+.mm .chip{font:500 .76rem/1 "DM Mono",monospace;letter-spacing:.04em;text-transform:uppercase;border:1px dashed var(--suave);border-radius:999px;padding:8px 12px;color:var(--suave)}
+.mm .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.mm .collage{position:relative;height:660px}
+.mm .collage .pola{position:absolute}
+.mm .collage .p1{width:250px;left:16%;top:24px;--g:-4deg;z-index:2}
+.mm .collage .p2{width:180px;left:0;top:310px;--g:-11deg}
+.mm .collage .p3{width:196px;right:0;top:0;--g:8deg}
+.mm .collage .ticket{position:absolute;right:0;bottom:0;z-index:3;transform:rotate(4deg)}
+.mm .ticket{width:212px;background:#FFFDF6;color:#1C1A2B;font:400 .82rem/1.5 "DM Mono",monospace;padding:18px 18px 22px;box-shadow:var(--sombra);
+ -webkit-mask:radial-gradient(7px at 50% 100%,#0000 98%,#000) 50% 0/18px 100%;mask:radial-gradient(7px at 50% 100%,#0000 98%,#000) 50% 0/18px 100%}
+.mm .ticket b{display:block;text-align:center;font-weight:500;letter-spacing:.18em;border-bottom:1px dashed #8b8578;padding-bottom:8px;margin-bottom:8px}
+.mm .ticket div{display:flex;justify-content:space-between;gap:8px}
+.mm .ticket .tot{border-top:1px dashed #8b8578;margin-top:8px;padding-top:8px;font-weight:500;font-size:.95rem}
+.mm .ticket i{display:block;height:30px;margin-top:12px;background:repeating-linear-gradient(90deg,#1C1A2B 0 2px,#0000 2px 4px,#1C1A2B 4px 7px,#0000 7px 9px,#1C1A2B 9px 10px,#0000 10px 14px)}
+/* onda */
+.mm .onda{display:flex;align-items:center;justify-content:center;gap:4px;height:54px;overflow:hidden;padding:0 10px}
+.mm .onda span{flex:none;width:4px;border-radius:4px;background:var(--ambar);opacity:.75}
+/* historia */
+.mm .historia{background:var(--papel2);border-block:1px solid var(--linea)}
+.mm .notas{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:46px 0 30px}
+.mm .nota{background:var(--c,#FFEAA8);color:#1C1A2B;padding:22px 18px 18px;transform:rotate(var(--g,0deg));box-shadow:var(--sombra);font:600 1.45rem/1.2 Caveat,cursive;position:relative;min-height:168px}
+.mm .nota small{display:block;font:500 .68rem "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;opacity:.7}
+.mm .junta{display:flex;align-items:center;gap:24px;justify-content:center;flex-wrap:wrap;text-align:center}
+.mm .junta img{width:96px;height:96px;border-radius:24px;box-shadow:var(--sombra);transform:rotate(-5deg)}
+.mm .junta p{font:italic 600 clamp(1.3rem,2.6vw,1.8rem)/1.35 Fraunces,serif;max-width:640px;margin:0}
+/* estanterías */
+.mm .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 36px}
+.mm .tabs button{cursor:pointer;font:600 .95rem Poppins,sans-serif;border:1px solid var(--linea);background:var(--carta);color:var(--tinta);padding:11px 20px;border-radius:999px;line-height:1.2}
+.mm .tabs button:hover,.mm .tabs button:focus{background:var(--carta);color:var(--tinta)}
+.mm .tabs button.on{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
+.mm .estante{display:none;grid-template-columns:1fr 340px;gap:60px;align-items:center}
+.mm .estante.on{display:grid}
+.mm .estante li{position:relative;padding:12px 0 12px 30px;border-bottom:1px dashed var(--linea)}
+.mm .estante li::before{content:"";position:absolute;left:2px;top:21px;width:10px;height:10px;background:var(--ambar);transform:rotate(45deg)}
+.mm .fuentes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.mm .estante .pola{width:100%;max-width:320px;margin:0 auto;--g:2.5deg}
+.mm .pie{font-size:.85rem;color:var(--suave);margin:28px 0 0;text-align:center}
+.mm .lead.ancho{max-width:none}
+.mm .estante>div{min-width:0}
+.mm .fuentes{padding-bottom:6px}
+.mm .pantalla{width:84%;margin:40px auto 0!important;background:var(--foto);padding:8px 8px 4px;border-radius:8px;box-shadow:var(--sombra);transform:rotate(-.6deg)}
+@media(max-width:700px){.mm .pantalla{width:96%;margin-top:30px!important}}
+.mm .pantalla img{width:100%;border-radius:4px}
+.mm .pantalla figcaption{font:700 1.2rem/1.2 Caveat,cursive;text-align:center;color:#1C1A2B;padding:5px 0 1px}
+.mm .pronto-exp{margin:16px 0 0;text-align:center}
+.mm .copia{margin:22px 0 0;text-align:center;font:700 clamp(1.25rem,2.4vw,1.6rem)/1.4 Fraunces,serif}
+/* mementos */
+.mm .recab{display:grid;grid-template-columns:1fr 250px;gap:60px;align-items:center}
+.mm .recab .tuyos{width:220px;justify-self:center;--g:3deg}
+.mm .recab .tuyos img{aspect-ratio:9/15;object-fit:cover;object-position:top}
+@media(max-width:800px){.mm .recab{grid-template-columns:1fr}.mm .recab .tuyos{display:none}}
+.mm .recap{background:radial-gradient(900px 500px at 10% 0,#2B2F66,transparent 60%),radial-gradient(800px 500px at 100% 100%,#4A2350,transparent 60%),var(--noche);color:#F4EEDF;--tinta:#F4EEDF;--suave:#B9B5CD;--coral:#FFB84D}
+.mm .carrete{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px max(22px,calc((100% - 1096px)/2)) 30px;margin-top:20px;scrollbar-width:none}
+.mm .carrete::-webkit-scrollbar{display:none}
+.mm .carrete .pola{flex:none;width:250px;scroll-snap-align:center}
+.mm .carrete .pola:nth-child(odd){--g:-2.2deg}.mm .carrete .pola:nth-child(even){--g:2deg}
+.mm .carrete .pola:hover{transform:rotate(0) translateY(-6px)}
+.mm .flechas{display:flex;gap:10px;justify-content:center;align-items:center}
+.mm .recap .redondo{background:var(--noche2);color:#F4EEDF;border-color:#3A4170}
+.mm .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px}
+.mm .paso{border:1px solid #333B6B;border-radius:18px;padding:24px;background:rgb(255 255 255/.04)}
+.mm .paso b{display:block;font:500 2.6rem/1 "DM Mono",monospace;color:var(--ambar);margin-bottom:12px}
+.mm .paso p{color:var(--suave);margin:0;font-size:.97rem}
+/* datos */
+.mm .dos{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+.mm .ficha{background:var(--carta);border:1px solid var(--linea);border-radius:20px;padding:30px;box-shadow:var(--sombra)}
+.mm .ficha li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:11px 0;border-top:1px dashed var(--linea);font-size:.95rem}
+.mm .ficha li b{font:500 .78rem/2 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--ambar-t)}
+.mm .lema{margin-top:44px;text-align:center;font:italic 600 clamp(1.8rem,4vw,2.8rem)/1.25 Fraunces,serif}
+/* más */
+.mm .mas{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:20px;overflow:hidden;margin-top:36px}
+.mm .mas div{background:var(--carta);padding:22px}
+.mm .mas h3{font:600 1rem Poppins,sans-serif;margin:0 0 6px;letter-spacing:0}
+.mm .mas p{font-size:.9rem;color:var(--suave);margin:0;line-height:1.55}
+/* pronto + formulario */
+.mm .pronto{background:var(--papel2);border-block:1px solid var(--linea)}
+.mm .contri{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.mm form{display:grid;gap:14px;background:var(--carta);border:1px solid var(--linea);border-radius:22px;padding:28px;box-shadow:var(--sombra);margin:0}
+.mm form .col2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mm label{display:grid;gap:6px;font-weight:600;font-size:.88rem;margin:0;color:var(--tinta)}
+.mm input[type=text],.mm input[type=email],.mm select,.mm textarea{width:100%;font:400 1rem Poppins,sans-serif;color:var(--tinta);background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:11px 13px;height:auto}
+.mm label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+.mm label.chk input{margin-top:5px}
+.mm .hp{position:absolute;left:-9999px}
+.mm .aviso{font-size:.85rem;color:var(--suave);margin:0}
+.mm details{border-bottom:1px solid var(--linea);padding:16px 0}
+.mm summary{cursor:pointer;font-weight:600}
+.mm details p{margin:10px 0 0;color:var(--suave)}
+.mm footer{background:var(--noche);color:#B9B5CD;text-align:center;padding:60px 0 40px;font-size:.93rem}
+.mm footer a{color:var(--ambar);margin:0 9px;display:inline-block}
+.mm footer img{width:68px;height:68px;border-radius:18px;margin:0 auto 14px}
+.mm footer strong{display:block;font:800 1.9rem Fraunces,serif;color:#F4EEDF;margin-bottom:6px}
+@media(max-width:980px){
+ .mm nav .links{display:none}.mm #mmburger{display:grid}
+ .mm nav.abierto{flex-wrap:wrap;border-radius:24px}.mm nav.abierto .links{display:flex;flex-direction:column;width:100%;order:9}
+ .mm .hero .g,.mm .contri,.mm .dos{grid-template-columns:1fr}
+ .mm .notas{grid-template-columns:1fr 1fr}
+ .mm .mas{grid-template-columns:1fr 1fr}
+ .mm .estante.on{grid-template-columns:1fr;gap:34px}
+}
+@media(max-width:640px){
+ .mm{font-size:16px}.mm section{padding:64px 0}.mm .hero{padding:44px 0 20px}
+ .mm nav .btn{display:none}
+ .mm .collage{height:540px;max-width:360px;margin:0 auto;width:100%}
+ .mm .collage .p1{width:190px;left:16%}
+ .mm .collage .p2{width:130px;top:262px}
+ .mm .collage .p3{width:136px}
+ .mm .ticket{width:164px;font-size:.68rem;padding:13px 13px 18px}
+ .mm .collage .ticket{right:0;bottom:0}
+ .mm .notas{gap:14px}.mm .nota{font-size:1.22rem;padding:16px 13px;min-height:150px}
+ .mm .pasos,.mm .mas,.mm form .col2{grid-template-columns:1fr}
+ .mm .carrete .pola{width:228px}
+ .mm .ficha{padding:22px}.mm .ficha li{grid-template-columns:1fr;gap:0}
+ .mm .tabs{gap:6px}.mm .tabs button{padding:9px 14px;font-size:.86rem}
+}
+@media(prefers-reduced-motion:reduce){.mm *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="mm" id="mementos" data-tema="claro">
+<nav id="mmnav">
+ <a class="logo" href="#mm-top"><img src="/mementos/img/icono-192.png" alt="" width="36" height="36">Mementos</a>
+ <div class="links"><a href="#historia">La idea</a><a href="#estanterias">La app</a><a href="#recap">Tus mementos</a><a href="#datos">Tus datos</a><a href="#preguntas">Preguntas</a></div>
+ <a class="btn small" href="#avisame">Avísame</a>
+ <button class="redondo" id="mmtema" type="button" aria-label="Cambiar entre modo claro y oscuro">🌙</button>
+ <button class="redondo" id="mmburger" type="button" aria-label="Menú">☰</button>
+</nav>
+
+<header class="hero" id="mm-top"><div class="wrap g">
+ <div>
+  <a class="daga" href="/"><img src="/mementos/img/dagalab-icono.png" alt="" width="26" height="26"><span>Parte de <b>DagaLab</b></span></a>
+  <span class="mano">Muy pronto en Android</span>
+  <h1>Lo que escuchas, ves y lees. <span class="marca">Para recordarlo.</span></h1>
+  <p class="lead">Pódcast, música, series, películas y libros en una sola app. Y cuando quieras mirar atrás, tus recuerdos, tus <b>Mementos</b>: tu año (o tu semana) contado con tus propios datos.</p>
+  <div class="acciones"><a class="btn" href="#avisame">Avísame cuando salga →</a><a class="btn sec" href="#recap">Ver los mementos</a></div>
+  <div class="chips"><span class="chip">🎙 pódcast</span><span class="chip">♫ música</span><span class="chip">📺 series</span><span class="chip">🎬 películas</span><span class="chip">📖 libros</span></div>
+ </div>
+ <div class="collage" aria-label="Ejemplo de mementos">
+  <figure class="pola p3"><img src="/mementos/img/v2-m-racha.webp" alt="Memento: 51 días seguidos" width="540" height="1110" style="aspect-ratio:3/4;object-fit:cover;object-position:top"><figcaption>Sin fallar</figcaption></figure>
+  <figure class="pola p2"><img src="/mementos/img/v2-m-numeros.webp" alt="Memento: tu año en números" width="540" height="1110" style="aspect-ratio:3/4;object-fit:cover;object-position:top"><figcaption>En números</figcaption></figure>
+  <figure class="pola cinta p1"><img src="/mementos/img/v2-m-portada.webp" alt="Portada de los mementos de un año" width="540" height="1110" style="aspect-ratio:9/15;object-fit:cover;object-position:top"><figcaption>Mi 2026 ♥</figcaption></figure>
+  <div class="ticket" aria-hidden="true"><b>MEMENTOS</b>
+   <div><span>episodios</span><span>214</span></div>
+   <div><span>canciones</span><span>3.120</span></div>
+   <div><span>capítulos</span><span>187</span></div>
+   <div><span>películas</span><span>42</span></div>
+   <div><span>libros</span><span>11</span></div>
+   <div class="tot"><span>tu año</span><span>612 h</span></div><i></i>
+  </div>
+ </div>
+</div></header>
+
+<div class="onda" aria-hidden="true"></div>
+
+<section class="historia" id="historia"><div class="wrap">
+ <span class="mano">Cómo empezó</span>
+ <h2>Yo solo quería un reproductor de pódcast.</h2>
+ <p class="lead ancho">No daba con mi reproductor ideal. Si yo sólo quería funciones básicas como ver las carátulas personalizadas, buena conexión a Android Auto, poder valorar… y una vez que empecé me di cuenta de que podía unir varias apps en una.</p>
+ <div class="notas">
+  <div class="nota" style="--c:#FFE59A;--g:-3deg"><small>app n.º 1</small>Un reproductor de pódcast con justo lo que necesito</div>
+  <div class="nota" style="--c:#FFC9D6;--g:2deg"><small>app n.º 2</small>Algo para escuchar la música que tengo descargada</div>
+  <div class="nota" style="--c:#BFE6FF;--g:-1.5deg"><small>app n.º 3</small>Un sitio donde apuntar las series y películas que veo</div>
+  <div class="nota" style="--c:#CDEBC2;--g:3deg"><small>app n.º 4…</small>Y otra más para los libros que leo</div>
+ </div>
+ <div class="junta">
+  <img src="/mementos/img/icono-mementos.png" alt="Icono de Mementos" width="96" height="96">
+  <p>Todo en una sola aplicación, todo en un lugar. Y como resultado…</p>
+ </div>
+ <div class="junta" style="margin-top:40px"><p class="mano" style="font-size:2rem;font-style:normal">…mis Mementos, mi propio resumen de lo que he escuchado, visto y leído.<br>Y ahora puede ser tuyo.</p></div>
+</div></section>
+
+<section id="estanterias"><div class="wrap">
+ <span class="mano">La app</span>
+ <h2>Todo junto, cada cosa en su sitio</h2>
+ <p class="lead">Cinco estanterías en la misma app. Usa las que quieras y esconde las demás.</p>
+ <div class="tabs" id="mmtabs" role="tablist">
+  <button type="button" class="on">🎙️ Pódcast</button><button type="button">🎵 Música</button><button type="button">📺 Series</button><button type="button">🎬 Películas</button><button type="button">📖 Libros</button>
+ </div>
+
+ <div class="estante on">
+  <div><h3>Tus pódcast, a tu manera</h3><ul>
+   <li>Pega un feed o búscalo por su título. Importa los que ya tenías con un archivo OPML.</li>
+   <li>Carátula en cada episodio, capítulos con su imagen y transcripción cuando la trae.</li>
+   <li>Recuerda el punto exacto de cada episodio. Y en el coche, con Android Auto.</li>
+   <li>Valora cada episodio del 1 al 10 y guarda con un corazón los que quieras volver a oír.</li>
+   <li>Agrupa tus programas en listas, a tu gusto.</li></ul>
+   <figure class="pantalla"><img src="/mementos/img/v3-web-podcast.webp" alt="Sección de pódcast en el ordenador" width="1568" height="800" loading="lazy"><figcaption>Y en el ordenador</figcaption></figure></div>
+  <figure class="pola cinta"><img src="/mementos/img/v2-novedades.webp" alt="Novedades de pódcast" width="585" height="1266"><figcaption>Lo nuevo, en cola</figcaption></figure>
+ </div>
+
+ <div class="estante">
+  <div><h3>La música que es tuya</h3><ul>
+   <li>Álbumes, artistas y playlists de tu biblioteca, con el mismo reproductor que los pódcast.</li>
+   <li>Descarga discos y listas y escúchalos sin cobertura.</li>
+   <li>Letras que avanzan con la canción y playlists con carátula de polaroids.</li>
+   <li>Puntúa del 1 al 10: tus favoritas quedan a mano.</li>
+   <li><b>Pronto, tu música en tu móvil.</b></li></ul>
+   <div class="fuentes"><span class="chip">Navidrome</span><span class="chip">Subsonic · OpenSubsonic</span><span class="chip">Tu móvil (próximamente)</span></div>
+   <figure class="pantalla"><img src="/mementos/img/v3-web-musica.webp" alt="Sección de música en el ordenador" width="1568" height="800" loading="lazy"><figcaption>Y en el ordenador</figcaption></figure></div>
+  <figure class="pola cinta"><img src="/mementos/img/v2-albumes.webp" alt="Biblioteca de álbumes" width="585" height="1266"><figcaption>Mis discos</figcaption></figure>
+ </div>
+
+ <div class="estante">
+  <div><h3>Por dónde ibas</h3><ul>
+   <li>Pendiente, viendo, vista o dejada. Capítulo a capítulo, con su fecha.</li>
+   <li>Calendario de estrenos y aviso el día que sale lo que sigues.</li>
+   <li>Con Jellyfin, si la dejaste a medias te dice en qué minuto.</li>
+   <li>Dónde verla, tu nota, tu comentario y las veces que has repetido.</li>
+   <li>En mosaico o en lista, con filtros para ver solo lo que te interesa.</li></ul>
+   <div class="fuentes"><span class="chip">a mano</span><span class="chip">TMDB</span><span class="chip">Jellyfin</span><span class="chip">Trakt</span></div>
+   <figure class="pantalla"><img src="/mementos/img/v3-web-series.webp" alt="Sección de series en el ordenador" width="1568" height="800" loading="lazy"><figcaption>Y en el ordenador</figcaption></figure></div>
+  <figure class="pola cinta"><img src="/mementos/img/v2-series.webp" alt="Estantería de series con el punto por el que vas" width="585" height="1266"><figcaption>¿por dónde iba?</figcaption></figure>
+ </div>
+
+ <div class="estante">
+  <div><h3>Las pelis que te marcaron</h3><ul>
+   <li>Las que has visto, con el día que las viste, y las que quieres ver.</li>
+   <li>Carátula y sinopsis al añadirlas, o apúntalas tú.</li>
+   <li>Nota del 1 al 10, comentario y corazón para las imprescindibles.</li>
+   <li>¿La has vuelto a ver? Se suma, sin borrar la primera vez.</li>
+   <li>Cada una en el calendario, el día que la viste.</li></ul>
+   <div class="fuentes"><span class="chip">a mano</span><span class="chip">TMDB</span><span class="chip">Jellyfin</span><span class="chip">Trakt</span></div>
+   <figure class="pantalla"><img src="/mementos/img/v3-web-pelis.webp" alt="Sección de películas en el ordenador" width="1568" height="800" loading="lazy"><figcaption>Y en el ordenador</figcaption></figure></div>
+  <figure class="pola cinta"><img src="/mementos/img/v2-pelis.webp" alt="Estantería de películas" width="585" height="1266"><figcaption>Sesión continua</figcaption></figure>
+ </div>
+
+ <div class="estante">
+  <div><h3>Lo que lees</h3><ul>
+   <li>Quiero leer, leyendo, leído o abandonado.</li>
+   <li>Búscalos en castellano o trae tu biblioteca de Calibre-Web.</li>
+   <li>Tu nota, tu comentario y la fecha en que lo terminaste, si la recuerdas.</li>
+   <li>Un corazón para los imprescindibles, y cada lectura en tu calendario y en tus Mementos.</li></ul>
+   <div class="fuentes"><span class="chip">a mano</span><span class="chip">Google Books</span><span class="chip">Open Library</span><span class="chip">Calibre-Web</span></div>
+   <figure class="pantalla"><img src="/mementos/img/v3-web-libros.webp" alt="Sección de libros en el ordenador" width="1568" height="800" loading="lazy"><figcaption>Y en el ordenador</figcaption></figure></div>
+  <figure class="pola cinta"><img src="/mementos/img/v2-libros.webp" alt="Estantería de libros" width="585" height="1266"><figcaption>Mi mesilla</figcaption></figure>
+ </div>
+ <p class="pie">Capturas de Mementos con datos de ejemplo: títulos y carátulas inventados.</p>
+</div></section>
+
+<section class="recap" id="recap">
+ <div class="wrap recab">
+ <div>
+  <span class="mano">La clave de todo</span>
+  <h2>Tus mementos</h2>
+  <p class="lead">Eliges qué quieres recordar y de cuándo: una semana, un mes, un año o las fechas que tú digas. Mementos lo convierte en una historia de fichas, distinta cada vez, con más de 50 diseños.</p>
+  </div>
+ <figure class="pola cinta tuyos"><img src="/mementos/img/v2-m-portada.webp" alt="Tus Mementos" width="540" height="1110" loading="lazy"><figcaption>Tus Mementos</figcaption></figure>
+ </div>
+ <div class="carrete" id="mmcarrete">
+  <figure class="pola cinta"><img src="/mementos/img/v2-m-cartel.webp" alt="Ficha: hoy en cartel" width="540" height="1110" loading="lazy"><figcaption>En cartel</figcaption></figure>
+  <figure class="pola"><img src="/mementos/img/v2-m-nutricion.webp" alt="Ficha: información nutricional de tu año" width="540" height="1110" loading="lazy"><figcaption>Tu ración</figcaption></figure>
+  <figure class="pola"><img src="/mementos/img/v2-m-comosi.webp" alt="Ficha: es como si hubieras…" width="540" height="1110" loading="lazy"><figcaption>Es como si…</figcaption></figure>
+  <figure class="pola cinta"><img src="/mementos/img/v2-m-corcho.webp" alt="Ficha: tu corcho" width="540" height="1110" loading="lazy"><figcaption>El corcho</figcaption></figure>
+  <figure class="pola"><img src="/mementos/img/v2-m-periodico.webp" alt="Ficha: el periódico de tu año" width="540" height="1110" loading="lazy"><figcaption>En portada</figcaption></figure>
+  <figure class="pola"><img src="/mementos/img/v2-m-cielo.webp" alt="Ficha: el cielo de tu año" width="540" height="1110" loading="lazy"><figcaption>Tus estrellas</figcaption></figure>
+  <figure class="pola cinta"><img src="/mementos/img/v2-m-diario.webp" alt="Ficha: querido diario" width="540" height="1110" loading="lazy"><figcaption>Querido diario</figcaption></figure>
+  <figure class="pola"><img src="/mementos/img/v2-m-duelo.webp" alt="Ficha: el duelo" width="540" height="1110" loading="lazy"><figcaption>Cara a cara</figcaption></figure>
+  <figure class="pola"><img src="/mementos/img/v2-m-diploma.webp" alt="Ficha: tu diploma" width="540" height="1110" loading="lazy"><figcaption>Te lo has ganado</figcaption></figure>
+ </div>
+ <div class="wrap">
+  <div class="flechas"><button class="redondo" type="button" data-d="-1" aria-label="Fichas anteriores">←</button><span class="mano" style="margin:0">Pásalas</span><button class="redondo" type="button" data-d="1" aria-label="Fichas siguientes">→</button></div>
+  <div class="pasos">
+   <div class="paso"><b>01</b><h3>Se apunta solo</h3><p>Mientras escuchas y marcas lo que ves o lees, Mementos guarda la fecha. Tú no haces nada más.</p></div>
+   <div class="paso"><b>02</b><h3>Míralo como una historia</h3><p>Cifras, récords, rachas, curiosidades y tus carátulas, una pantalla detrás de otra.</p></div>
+   <div class="paso"><b>03</b><h3>Compártelo</h3><p>Una ficha como foto o el recorrido entero como vídeo, listo para tu historia o tu reel.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="datos"><div class="wrap">
+ <span class="mano">Lo de siempre</span>
+ <h2>Mis datos, <span class="marca">a mi alcance</span></h2>
+ <p class="lead">Mementos vive en tu móvil y se sincroniza con lo que ya tienes. Puede hacerlo solo, o puedes meter tus datos a mano. Como prefieras.</p>
+ <div class="dos">
+  <div class="ficha"><h3>🔄 De manera automática</h3><ul>
+   <li><b>Música</b><span>La que tienes en tu biblioteca, y la que te descargas.</span></li>
+   <li><b>Pódcast</b><span>Los programas que sigues y cada episodio que escuchas.</span></li>
+   <li><b>Series y pelis</b><span>Las que tienes en Jellyfin y lo que marcas en Trakt.</span></li>
+   <li><b>Libros</b><span>Los de tu biblioteca de Calibre-Web.</span></li></ul></div>
+  <div class="ficha"><h3>✍️ O a mano</h3><ul>
+   <li><b>Lo que veas</b><span>En el cine, en la tele o en casa de un amigo.</span></li>
+   <li><b>Lo que leas</b><span>El de papel también cuenta.</span></li>
+   <li><b>Lo que opines</b><span>Tu nota, tu corazón y tu comentario.</span></li>
+   <li><b>Cuándo fue</b><span>Hoy, el día del estreno o la fecha que recuerdes.</span></li></ul></div>
+ </div>
+ <p class="lema">Sin crear una cuenta en ningún sitio, sin algoritmos. Tus datos son tuyos, pero te los puedes llevar donde quieras.</p>
+ <p class="pronto-exp"><span class="chip">Exportar a otras aplicaciones: próximamente</span></p>
+ <p class="copia"><span class="marca">Y por supuesto, con tu copia de seguridad.</span></p>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+ <span class="mano">Y además</span>
+ <h2>Los detalles</h2>
+ <div class="mas">
+  <div><h3>🚗 Android Auto</h3><p>Pódcast, música y tu cola, en el coche.</p></div>
+  <div><h3>🗓️ Calendario</h3><p>Lo que viste cada día y lo que se estrena pronto.</p></div>
+  <div><h3>📋 En cola</h3><p>Lo siguiente que va a sonar, ordenado como tú quieras.</p></div>
+  <div><h3>🧩 Widget</h3><p>Lo que suena y lo que viene, sin abrir la app.</p></div>
+  <div><h3>🔎 Búsqueda</h3><p>En lo tuyo o fuera: series, pelis, libros y discos.</p></div>
+  <div><h3>💤 Temporizador</h3><p>Para dormirte y que se apague solo.</p></div>
+  <div><h3>👆 Gestos</h3><p>Desliza para marcar, poner a continuación o quitar.</p></div>
+  <div><h3>💻 En el ordenador</h3><p>Versión web opcional, con el mismo diseño. La app no la necesita.</p></div>
+ </div>
+</div></section>
+
+<section class="pronto" id="avisame"><div class="wrap contri">
+ <div>
+  <span class="mano">Ya queda menos</span>
+  <h2>Muy pronto podrás crear tus propios mementos</h2>
+  <p class="lead">Estoy preparando Mementos para Google Play. Déjame tu correo y te aviso. Si además quieres probarla antes y contarme lo que falla, dímelo.</p>
+  <ul class="lead">
+   <li>✔ Te escribo cuando esté disponible.</li>
+   <li>✔ Puedes proponer lo que echas de menos.</li>
+   <li>✔ Tu correo solo lo uso para hablarte de Mementos.</li>
+  </ul>
+ </div>
+ <form id="mmform" novalidate>
+  <div class="col2">
+   <label>Nombre (opcional)<input type="text" id="mm-nombre" autocomplete="name" placeholder="Tu nombre"></label>
+   <label>Tu correo<input type="email" id="mm-correo" autocomplete="email" placeholder="tu@correo.com" required></label>
+  </div>
+  <label>¿Qué quieres?
+   <select id="mm-tipo"><option>Avisadme del lanzamiento</option><option>Quiero probarla antes</option><option>Tengo ideas o propuestas</option></select></label>
+  <label>Cuéntame más (opcional)<textarea id="mm-msg" rows="3" placeholder="Qué usas ahora para lo que escuchas, ves o lees…"></textarea></label>
+  <label class="chk"><input type="checkbox" id="mm-ok" required><span>Acepto que uses mi correo solo para contactar conmigo sobre Mementos.</span></label>
+  <input class="hp" type="text" id="mm-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit">Enviar mi correo ✉️</button>
+  <p class="aviso" id="mm-aviso">Al pulsar se abrirá tu programa de correo con el mensaje listo para enviar a <b>mementos@dagarin.com</b>.</p>
+ </form>
+</div></section>
+
+<section id="preguntas"><div class="wrap" style="max-width:820px">
+ <span class="mano">Preguntas</span>
+ <h2>Lo que te estarás preguntando</h2>
+ <details><summary>¿Por qué «Mementos»?</summary><p>Porque un memento es un recuerdo, y de eso va: guardar lo que escuchas, ves y lees para poder recordarlo y compartirlo.</p></details>
+ <details><summary>¿Cuándo saldrá?</summary><p>Muy pronto. Ahora está en pruebas y la uso cada día. Apúntate y te aviso.</p></details>
+ <details><summary>¿Tengo que conectar algo para usarla?</summary><p>No. Los pódcast funcionan desde el primer minuto y las series, películas y libros se pueden apuntar a mano. Conectar tus servicios es opcional.</p></details>
+ <details><summary>¿Y la música?</summary><p>Mementos se conecta a tu biblioteca de música (Navidrome o cualquiera compatible con Subsonic) y puedes descargarla en el móvil. Pronto podrás escuchar también la que ya tienes en el teléfono.</p></details>
+ <details><summary>¿Hay versión web?</summary><p>Sí, es opcional y comparte tus datos con la app. La app de Android funciona perfectamente sin ella.</p></details>
+ <details><summary>¿Qué haces con mi correo?</summary><p>Solo contestarte y, si lo pides, avisarte. No lo cedo ni lo uso para otra cosa.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+ <img src="/mementos/img/icono-192.png" alt="" width="68" height="68">
+ <strong>Mementos</strong>
+ Lo que escuchas, ves y lees. Para recordarlo.<br>
+ Un proyecto de <a href="https://dagarin.es" style="margin:0">dagarin.es</a> · Hecho en España con ♥
+ <p style="margin:18px 0 0"><a href="#avisame">Avísame</a><a href="#preguntas">Preguntas</a><a href="mailto:mementos@dagarin.com">mementos@dagarin.com</a></p>
+</div></footer>
+</div>
+
+<script>
+/* Favicon propio de Mementos en esta página (sustituye al del sitio) */
+(function(){var h=document.head,u="/mementos/img/";
+document.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"],link[rel="shortcut icon"]').forEach(function(l){l.remove()});
+[["icon","image/svg+xml","any","__SVG__"],["icon","image/png","32x32","favicon-32.png"],["icon","image/png","48x48","favicon-48.png"],["icon","image/png","192x192","icono-192.png"],["apple-touch-icon","","180x180","apple-touch-icon.png"]].forEach(function(a){
+var l=document.createElement("link");l.rel=a[0];if(a[1])l.type=a[1];l.sizes=a[2];l.href=a[3]==="__SVG__"?"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2096%22%3E%3Crect%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2222%22%20fill%3D%22%23F0B33C%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2214%22%20width%3D%2248%22%20height%3D%2262%22%20rx%3D%226%22%20fill%3D%22%23E2D5AE%22%20transform%3D%22rotate%287%2048%2048%29%22%2F%3E%3Crect%20x%3D%2220%22%20y%3D%2216%22%20width%3D%2250%22%20height%3D%2264%22%20rx%3D%226%22%20fill%3D%22%23FBF3E6%22%20transform%3D%22rotate%28-4%2045%2048%29%22%2F%3E%3Cpath%20d%3D%22M30%2062V36q0-6%205-6t7%205l3%208%203-8q2-5%207-5t5%206v26%22%20fill%3D%22none%22%20stroke%3D%22%231F5F5B%22%20stroke-width%3D%227%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20transform%3D%22rotate%28-4%2045%2048%29%22%2F%3E%3Cpath%20d%3D%22M44%2058l9%205-9%205z%22%20fill%3D%22%23E5493A%22%20transform%3D%22rotate%28-4%2045%2048%29%22%2F%3E%3C%2Fsvg%3E":u+a[3];h.appendChild(l)});})();
+</script>
+<script>
+(function(){
+ var R=document.getElementById("mementos"),nav=document.getElementById("mmnav");
+ function tema(t){R.setAttribute("data-tema",t);document.getElementById("mmtema").textContent=t==="oscuro"?"☀️":"🌙";try{localStorage.setItem("mementos-landing-tema",t)}catch(e){}}
+ var ini="claro";try{ini=localStorage.getItem("mementos-landing-tema")||(matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro")}catch(e){}
+ tema(ini);
+ document.getElementById("mmtema").onclick=function(){tema(R.getAttribute("data-tema")==="oscuro"?"claro":"oscuro")};
+ document.getElementById("mmburger").onclick=function(){nav.classList.toggle("abierto")};
+ nav.querySelectorAll(".links a,.btn").forEach(function(a){a.addEventListener("click",function(){nav.classList.remove("abierto")})});
+ /* onda de pódcast */
+ var onda=R.querySelector(".onda");
+ for(var i=0;i<150;i++){var s=document.createElement("span");s.style.height=(8+Math.abs(Math.sin(i*.37)*Math.sin(i*.11))*42)+"px";onda.appendChild(s)}
+ /* estanterías */
+ var bs=R.querySelectorAll("#mmtabs button"),es=R.querySelectorAll(".estante");
+ bs.forEach(function(b,n){b.onclick=function(){bs.forEach(function(x,i){x.classList.toggle("on",i===n);es[i].classList.toggle("on",i===n)})}});
+ /* carrete */
+ var c=document.getElementById("mmcarrete");
+ R.querySelectorAll(".flechas button").forEach(function(b){b.onclick=function(){c.scrollBy({left:b.getAttribute("data-d")*552,behavior:"smooth"})}});
+ document.getElementById("mmform").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(document.getElementById("mm-web").value)return;
+  var co=document.getElementById("mm-correo"),ok=document.getElementById("mm-ok"),av=document.getElementById("mm-aviso"),tipo=document.getElementById("mm-tipo").value;
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(co.value.trim())){av.innerHTML="⚠️ Escribe un correo válido para que pueda contestarte.";co.focus();return}
+  if(!ok.checked){av.innerHTML="⚠️ Marca la casilla para que pueda usar tu correo.";return}
+  var cuerpo="Nombre: "+document.getElementById("mm-nombre").value.trim()+"\nCorreo: "+co.value.trim()+"\nQuiero: "+tipo+"\n\n"+document.getElementById("mm-msg").value.trim()+"\n\n(Acepto que uses mi correo solo para contactar conmigo sobre Mementos.)";
+  location.href="mailto:mementos@dagarin.com?subject="+encodeURIComponent("Mementos: "+tipo)+"&body="+encodeURIComponent(cuerpo);
+  av.innerHTML="✅ Si no se ha abierto tu correo, escríbeme a <b>mementos@dagarin.com</b>. ¡Gracias!";
+ });
+})();
+</script>
+
+</body>
+</html>
