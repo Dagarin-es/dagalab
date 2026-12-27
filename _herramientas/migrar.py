@@ -55,8 +55,9 @@ if "agendario" in SEL:
     ag("regalario-landing.html","/regalario/","es","Regalario · El diario de tus regalos","Ideas, listas de deseos y regalos dentro de Agendario.","/regalario/")
     # privacidad
     import markdown
+    PASTILLA='<a class="dagalab" href="/" title="Un proyecto de DagaLab" style="display:flex;align-items:center;gap:10px;width:fit-content;background:#fff;border:1px solid #dde1ee;border-radius:999px;padding:8px 18px;margin:0 0 18px 0;text-decoration:none;box-shadow:0 8px 20px -12px rgba(30,27,75,.35)"><span style="color:#4a5070;font-size:16px;font-weight:600;line-height:1;white-space:nowrap">Parte de</span><img src="/agendario/img/dagalab.webp" alt="DagaLab" style="display:block;height:30px;width:auto;margin:0"></a>'
     md=open(S+"/agendario/docs/privacidad.md",encoding="utf-8").read()
-    body='<main style="max-width:760px;margin:0 auto;padding:40px 22px 80px"><p><a href="/agendario/">← Agendario</a></p>'+markdown.markdown(md,extensions=["tables"])+'</main>'
+    body='<main style="max-width:760px;margin:0 auto;padding:40px 22px 80px">'+PASTILLA+'<p><a href="/agendario/">← Agendario</a></p>'+markdown.markdown(md,extensions=["tables"])+'</main>'
     put(O+"/agendario/privacidad/index.html",page(links(body),"es","Agendario · Política de privacidad","Política de privacidad de Agendario.","/agendario/privacidad/",
      "body{font-family:Inter,system-ui,sans-serif;line-height:1.65;color:#1e1b3a;background:#fafbff}a{color:#4338ca}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border:1px solid #e4e6f0;padding:6px 10px;text-align:left}"))
 # Mementos
