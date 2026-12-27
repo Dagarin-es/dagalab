@@ -10,13 +10,12 @@ Sitio estático en GitHub Pages (rama main, raíz). Este repositorio es público
 - No tocar nada de dagarin.es (el blog) sin que Daniel lo pida.
 
 ## Estado (27-12-2026)
-Hecho: portada, /agendario/ (+en, viaje, privacidad, manual), /regalario/, /mementos/.
-Generado desde los repos Agendario y Mementos con _herramientas/migrar.py (rutas del entorno de trabajo: ajustarlas) y comprobado con _herramientas/check.py.
+Hecho: portada, /agendario/ (+en, viaje, privacidad, manual), /regalario/, /mementos/, /pvemon/ (BCKMon y Atalaya incluidos) y /agendario-lite/ (+completa, privacidad, manual). Enlaces a las páginas antiguas de dagarin.es corregidos.
+Agendario y Mementos se generan desde sus repos con _herramientas/migrar.py (rutas del entorno de trabajo: ajustarlas). Se comprueba con _herramientas/check.py.
+/pvemon/ sale de docs/landing/landing-PVEMon.html (repo PVEMon) con shotsBase "/pvemon/img/" y los manuales en /pvemon/manual/.
+/agendario-lite/ se copió de WordPress: a partir de ahora se edita aquí.
 
 ## Pendiente
-1. PVEMon: página en pvemon/docs/landing/landing-PVEMon.html (repo PVEMon). Sus capturas, iconos y manual combinado están solo en https://dagarin.es/wp-content/uploads/pvemon/ → copiar a /pvemon/img/ y ajustar shotsBase. Guías PDF también en public/manuals del repo.
-2. Agendario Lite: copiar https://dagarin.es/agendario-lite/ , /completa/ y /privacidad/ (solo existen en WordPress), con sus imágenes.
-3. Al terminar, cambiar en todas las páginas los enlaces que aún apuntan a dagarin.es/PVEMon y dagarin.es/agendario-lite.
-4. Comparar /agendario/privacidad/ (sale de docs/privacidad.md) con la publicada en dagarin.es/agendario/privacidad.
-5. Cuando dagalab.es resuelva: activar Enforce HTTPS; después redirigir dagarin.com a https://dagalab.es (sin tocar su correo).
-6. Más adelante: redirigir las páginas antiguas de dagarin.es (la de privacidad puede estar enlazada desde la Play Store) y hacer que las skills de publicación de cada proyecto actualicen aquí web y manuales.
+1. Comparar /agendario/privacidad/ (sale de docs/privacidad.md) con la publicada en dagarin.es/agendario/privacidad.
+2. Cuando dagalab.es resuelva: activar Enforce HTTPS; después redirigir dagarin.com a https://dagalab.es (sin tocar su correo).
+3. Más adelante: redirigir las páginas antiguas de dagarin.es (las de privacidad pueden estar enlazadas desde la Play Store) y hacer que las skills de publicación de cada proyecto actualicen aquí web y manuales.

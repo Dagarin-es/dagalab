@@ -7,7 +7,7 @@ def links(s):
     s=s.replace('https://dagarin.es/agendario/#','/agendario/#')
     for a,b in [(r'https://dagarin\.es/agendario/viaje/?','/agendario/viaje/'),(r'https://dagarin\.es/agendario/privacidad/?','/agendario/privacidad/'),
       (r'https://dagarin\.es/agendario_en/?','/agendario/en/'),(r'https://dagarin\.es/agendario(?![\w\-_/])/?','/agendario/'),(r'https://dagarin\.es/agendario/(?=["\'])','/agendario/'),
-      (r'https://dagarin\.es/regalario/?','/regalario/'),(r'https://dagarin\.es/[Pp][Vv][Ee][Mm]on/?','/pvemon/'),(r'https://dagarin\.es/mementos/?(?=["\'])','/mementos/'),
+      (r'https://dagarin\.es/agendario-lite(?=[/"\'#?<\s])/?','/agendario-lite/'),(r'https://dagarin\.es/regalario/?','/regalario/'),(r'https://dagarin\.es/[Pp][Vv][Ee][Mm]on/?','/pvemon/'),(r'https://dagarin\.es/mementos/?(?=["\'])','/mementos/'),
       (r'https://dagarin\.es/dagalab/?','/')]:
         if b=='/pvemon/' and not os.path.exists(O+'/pvemon/index.html'): continue
         s=re.sub(a,b,s)
