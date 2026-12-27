@@ -11,10 +11,7 @@ Sitio estático en GitHub Pages (rama main, raíz). Este repositorio es público
 
 ## Estado (27-12-2026)
 Hecho: portada, /agendario/ (+en, viaje, privacidad, manual), /regalario/, /mementos/, /pvemon/ (BCKMon y Atalaya incluidos) y /agendario-lite/ (+completa, privacidad, manual). Enlaces a las páginas antiguas de dagarin.es corregidos.
-/agendario/privacidad/ está al día aquí (2-12-2026), pero docs/privacidad.md del repo Agendario es anterior: actualizarlo allí antes de volver a ejecutar migrar.py, o lo pisará.
-Agendario y Mementos se generan desde sus repos con _herramientas/migrar.py (rutas del entorno de trabajo: ajustarlas). Se comprueba con _herramientas/check.py.
-/pvemon/ sale de docs/landing/landing-PVEMon.html (repo PVEMon) con shotsBase "/pvemon/img/" y los manuales en /pvemon/manual/.
-/agendario-lite/ se copió de WordPress: a partir de ahora se edita aquí.
+Las webs, imágenes y manuales de Agendario, Regalario, Agendario Lite (rama `lite`), PVEMon/BCKMon y Mementos viven en sus repositorios y aquí se generan con `python3 _herramientas/migrar.py` (repos clonados junto a este; la rama `lite` en `../ag-lite`). Se edita allí, no aquí (la portada sí se edita aquí). Se comprueba con `_herramientas/check.py`.
 
 ## Pendiente
 1. Cuando dagalab.es resuelva: activar Enforce HTTPS; después redirigir dagarin.com a https://dagalab.es (sin tocar su correo).

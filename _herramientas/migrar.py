@@ -1,17 +1,15 @@
 import re,os,shutil,glob,html
-S="/home/claude/dagarin-es"; O="/home/claude/dagalab-repo"
+# Las webs, imágenes y manuales salen de los repositorios de cada proyecto, clonados junto a este:
+# agendario (main), agendario en la rama lite (carpeta ag-lite), pvemon y mementos.
+O=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S=os.environ.get("REPOS",os.path.dirname(O))
 A=S+"/agendario/docs/web"
 def put(path,text):
     os.makedirs(os.path.dirname(path),exist_ok=True); open(path,"w",encoding="utf-8").write(text)
 def links(s):
-    s=s.replace('https://dagarin.es/agendario/#','/agendario/#')
-    for a,b in [(r'https://dagarin\.es/agendario/viaje/?','/agendario/viaje/'),(r'https://dagarin\.es/agendario/privacidad/?','/agendario/privacidad/'),
-      (r'https://dagarin\.es/agendario_en/?','/agendario/en/'),(r'https://dagarin\.es/agendario(?![\w\-_/])/?','/agendario/'),(r'https://dagarin\.es/agendario/(?=["\'])','/agendario/'),
-      (r'https://dagarin\.es/agendario-lite(?=[/"\'#?<\s])/?','/agendario-lite/'),(r'https://dagarin\.es/regalario/?','/regalario/'),(r'https://dagarin\.es/[Pp][Vv][Ee][Mm]on/?','/pvemon/'),(r'https://dagarin\.es/mementos/?(?=["\'])','/mementos/'),
-      (r'https://dagarin\.es/dagalab/?','/')]:
-        if b=='/pvemon/' and not os.path.exists(O+'/pvemon/index.html'): continue
-        s=re.sub(a,b,s)
-    return s
+    # las fuentes usan direcciones completas; aquí los enlaces internos van desde la raíz
+    return s.replace("https://dagalab.es/","/")
+def sin_comentario(s):
+    return re.sub(r"^\s*<!--.*?-->","",s,count=1,flags=re.S)
 def page(body,lang,title,desc,url,extra=""):
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -43,11 +41,7 @@ for f in glob.glob(A+"/img/*"): shutil.copy(f,O+"/agendario/img/")
 os.makedirs(O+"/agendario/manual",exist_ok=True)
 shutil.copy(S+"/agendario/apps/web/public/manual/Agendario-Manual.pdf",O+"/agendario/manual/")
 def ag(src,out,lang,title,desc,url):
-    s=open(A+"/"+src,encoding="utf-8").read()
-    s=s.replace("https://dagarin.es/wp-content/uploads/agendario/Agendario-Manual.pdf","/agendario/manual/Agendario-Manual.pdf")
-    s=s.replace('shotsBase: "https://dagarin.es/wp-content/uploads/agendario/"','shotsBase: "/agendario/img/"')
-    s=re.sub(r'(\n\s*manual: )""',r'\1"/agendario/manual/Agendario-Manual.pdf"',s)
-    s=re.sub(r"^\s*<!--.*?-->","",s,count=1,flags=re.S)
+    s=sin_comentario(open(A+"/"+src,encoding="utf-8").read())
     put(O+out+"index.html",page(links(s),lang,title,desc,url))
 ag("agendario-landing.html","/agendario/","es","Agendario · Tu agenda y diario de contactos, en tu servidor","Contactos, llamadas, citas, fechas importantes y regalos. Autoalojado, con app Android y web.","/agendario/")
 ag("agendario_en.html","/agendario/en/","en","Agendario · Your contacts diary, on your own server","Contacts, calls, appointments, important dates and gifts. Self-hosted, with Android and web apps.","/agendario/en/")
@@ -62,8 +56,27 @@ put(O+"/agendario/privacidad/index.html",page(links(body),"es","Agendario · Pol
 # Mementos
 os.makedirs(O+"/mementos/img",exist_ok=True)
 for f in glob.glob(S+"/mementos/landing/uploads/mementos/*"): shutil.copy(f,O+"/mementos/img/")
-s=open(S+"/mementos/landing/mementos.html",encoding="utf-8").read()
-s=re.sub(r"^\s*<!--.*?-->","",s,count=1,flags=re.S).replace("https://dagarin.es/wp-content/uploads/mementos/","/mementos/img/")
+s=sin_comentario(open(S+"/mementos/landing/mementos.html",encoding="utf-8").read())
 put(O+"/mementos/index.html",page(links(s),"es","Mementos · Lo que escuchas, ves y lees, convertido en recuerdos","Podcasts, música, series, películas y libros en una app, con diario y resumen.","/mementos/"))
 
-s=open(O+"/index.html",encoding="utf-8").read(); put(O+"/index.html",links(s))
+# PVEMon y BCKMon
+P=S+"/pvemon/docs/landing"
+for d in ("img","manual"):
+    os.makedirs(O+"/pvemon/"+d,exist_ok=True)
+    for f in glob.glob(P+"/"+d+"/*"): shutil.copy(f,O+"/pvemon/"+d+"/")
+s=links(sin_comentario(open(P+"/landing-PVEMon.html",encoding="utf-8").read()))
+s=re.sub(r'(data-manual-link(?:="")? )href="#"',r'\1href="/pvemon/manual/PVEMon-BCKMon-Manual.pdf"',s)
+s=re.sub(r'(data-manual-link-en(?:="")? )href="#"',r'\1href="/pvemon/manual/PVEMon-BCKMon-Manual-EN.pdf"',s)
+put(O+"/pvemon/index.html",page(s,"es","PVEMon + BCKMon · Tu Proxmox y tus copias de un vistazo","Vigila tu Proxmox, tus contenedores y tus copias de seguridad. Gratis y autoalojado, con app Android.","/pvemon/"))
+# Agendario Lite (rama lite)
+L=S+"/ag-lite/docs"
+for d in ("img","manual"): os.makedirs(O+"/agendario-lite/"+d,exist_ok=True)
+OG="agendario-lite-destacada-1200x630-1.png"
+for f in glob.glob(L+"/**/lite-*.webp",recursive=True)+glob.glob(L+"/**/"+OG,recursive=True): shutil.copy(f,O+"/agendario-lite/img/")
+shutil.copy(L+"/manual-lite/Agendario-Lite-Manual.pdf",O+"/agendario-lite/manual/")
+for src,url,title,desc in [
+ ("lite-landing","/agendario-lite/","Agendario Lite: tu agenda, en tu móvil y solo tuya","Contactos, cumpleaños, regalos, citas y avisos en una app de Android. Sin cuentas, sin servidor y sin anuncios: tus datos se quedan en tu móvil."),
+ ("lite-completa","/agendario-lite/completa/","De Agendario Lite a Agendario","Cuando la Lite se te quede pequeña, pásate a Agendario con todos tus datos."),
+ ("lite-privacidad","/agendario-lite/privacidad/","Agendario Lite · Política de privacidad","Política de privacidad de Agendario Lite.")]:
+    s=links(sin_comentario(open(L+"/web/"+src+".html",encoding="utf-8").read()))
+    put(O+url+"index.html",page(s,"es",title,desc,url).replace("https://dagalab.es/img/og.png","https://dagalab.es/agendario-lite/img/"+OG))
