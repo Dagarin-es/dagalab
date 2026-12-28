@@ -6,7 +6,7 @@ Sitio estático en GitHub Pages (rama main, raíz). Este repositorio es público
 - Cada proyecto toca solo su carpeta: /agendario/ y /regalario/ (Agendario), /pvemon/ (PVEMon y BCKMon), /mementos/, /agendario-lite/.
 - `git pull` antes de `git push`.
 - Enlaces internos relativos a la raíz (/agendario/…). Imágenes y manuales dentro de la carpeta de su proyecto. Rutas en minúsculas.
-- Portada: cuadrante de apps (`#apps`) bajo la presentación; cada icono salta a la sección de su app en la propia portada. Rebotica sale como «Próximamente», sin enlace ni página hasta que Daniel lo diga. App nueva = añadirla al cuadrante.
+- Portada: cuadrante de apps (`#apps`) bajo la presentación, con el diseño «carteles con cinta» (elegido por Daniel el 28-12-2026, sin animaciones); PVEMon, BCKMon y Atalaya van juntas abajo en el panel «Familia Centinela»; cada icono salta a la sección de su app en la propia portada. Rebotica sale como «Próximamente», sin enlace ni página hasta que Daniel lo diga. App nueva = añadirla al cuadrante.
 - Todas las páginas llevan arriba la pastilla «Parte de DagaLab» con enlace a la portada. El pie puede seguir enlazando a dagarin.es.
 - No borrar CNAME ni .nojekyll. Responder a Daniel en español.
 - No tocar nada de dagarin.es (el blog) sin que Daniel lo pida.

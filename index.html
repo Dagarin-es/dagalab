@@ -25,20 +25,31 @@ img{max-width:100%}
 a{color:#5B3FC4}a:hover{color:#C23D88}
 a.boton{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;box-sizing:border-box;min-height:48px;margin-top:auto;padding:12px 26px;border-radius:999px;background:var(--b);color:var(--t);font-weight:600;text-decoration:none;transition:transform .15s,filter .15s}
 a.boton:hover{color:var(--t);filter:brightness(1.1);transform:translateY(-2px)}
-.apps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
-.apps li{flex:0 0 calc((100% - 54px)/4);min-width:0;display:flex}
-.app{position:relative;box-sizing:border-box;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px 16px 20px;border-radius:24px;border:1px solid #E4DFF2;background:#FBFAFE;color:#2A1E4F;text-align:center;text-decoration:none;transition:transform .15s,box-shadow .15s,border-color .15s}
-a.app:hover{color:#2A1E4F;border-color:#5B3FC4;transform:translateY(-3px);box-shadow:0 16px 30px -18px rgba(42,30,79,.5)}
-a.app:focus-visible,a.boton:focus-visible{outline:3px solid #FFB02E;outline-offset:3px}
-.app .ico{position:relative;width:84px;height:84px}
-.app .ico img{display:block;width:84px;height:84px;border-radius:21px;object-fit:cover}
-.app b{font-family:'Space Grotesk',sans-serif;font-size:21px;line-height:1.2}
-.app .txt{font-size:15.5px;line-height:1.4;color:#4B4468}
-.app.pronto{border-style:dashed;border-color:#CFC7E6}
-.app.pronto .cinta{position:absolute;left:50%;top:0;transform:translate(-50%,-45%) rotate(-5deg);background:#2A1E4F;color:#fff;font-size:14px;font-weight:600;line-height:1;padding:8px 13px;border-radius:999px;white-space:nowrap}
-@media(max-width:900px){.apps li{flex-basis:calc((100% - 36px)/3)}}
-@media(max-width:640px){.apps{gap:12px}.apps li{flex-basis:calc((100% - 12px)/2)}.app{padding:20px 10px 16px}.app .txt{font-size:15px}.logo-grande{display:none}}
-@media(prefers-reduced-motion:reduce){a.boton,.app{transition:none}a.boton:hover,a.app:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){a.boton{transition:none}a.boton:hover{transform:none}}
+@media(max-width:640px){.logo-grande{display:none}}
+/* Cuadrante: carteles con cinta */
+.cu{max-width:1120px;margin:0 auto;padding:24px 24px 30px;box-sizing:border-box}.cu *{box-sizing:border-box}
+.cu a{text-decoration:none}.cu b,.cu h2{font-family:'Space Grotesk',sans-serif;margin:0;line-height:1.1}.cu img{display:block}
+.cu a:focus-visible{outline:3px solid #FFB02E;outline-offset:3px}
+.cu .c,.cu a.c:hover{color:var(--t)}
+
+.cu{padding-top:36px}
+.cu .g{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+.cu .c{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:34px 16px 22px;min-height:296px;background:var(--f);color:var(--t);transform:rotate(var(--r));box-shadow:0 18px 26px -16px rgba(42,30,79,.55);border-radius:4px}
+.cu .c:before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:27px;margin-left:-48px;background:var(--z,#FFB02E);opacity:.88;transform:rotate(var(--rz,-4deg))}
+.cu .c .i{width:112px;height:112px;border-radius:28px;box-shadow:0 0 0 7px rgba(255,255,255,.9)}
+.cu .c b{font-size:27px;margin-top:10px;letter-spacing:-.5px}.cu .c span{font-size:16px;line-height:1.35}
+.cu .pr{overflow:hidden}.cu .wr{position:relative}
+.cu .x{position:absolute;left:-7%;width:114%;bottom:18px;z-index:2;text-align:center;font:700 15px/1 Inter,sans-serif;padding:10px 0;white-space:nowrap;overflow:hidden;letter-spacing:.5px}
+.cu .x1{background:#2A1E4F;color:#fff;transform:rotate(-7deg)}.cu .x2{background:#FFB02E;color:#2A1E4F;transform:rotate(6deg)}
+.cu .fam{position:relative;margin-top:44px;border-radius:12px;background:#0B0E1C radial-gradient(#232B4C 1.5px,transparent 1.6px) 0 0/22px 22px;padding:118px 30px 36px}
+.cu .ci{position:absolute;left:-14px;right:-14px;text-align:center;font-family:'Space Grotesk',sans-serif;font-weight:700;white-space:nowrap;overflow:hidden}
+.cu .c1{top:26px;background:#2DE2FF;color:#06121C;font-size:31px;line-height:1;padding:13px 0;transform:rotate(-1.6deg);z-index:2;box-shadow:0 8px 16px -8px #000}
+.cu .c2{top:34px;height:46px;background:repeating-linear-gradient(120deg,#B26BFF 0 26px,#7B3FD0 26px 52px);transform:rotate(2.2deg)}
+.cu .fam p{position:relative;text-align:center;margin:0 0 30px;font-size:20px;font-weight:600;color:#E6EBFF}
+.cu .fam .g{grid-template-columns:repeat(3,1fr);gap:26px;align-items:stretch}.cu .fam .c{min-height:250px}
+@media(max-width:860px){.cu .g{grid-template-columns:1fr 1fr;gap:26px 14px}.cu .c{min-height:252px;padding:28px 10px 16px}.cu .c .i{width:88px;height:88px;border-radius:22px}.cu .c b{font-size:20px}.cu .c span{font-size:15px}.cu .x{bottom:16px;font-size:12.5px;padding:8px 0}
+.cu .fam{margin:44px -10px 0;padding:104px 18px 26px}.cu .c1{font-size:24px;left:-8px;right:-8px}.cu .c2{left:-8px;right:-8px}.cu .fam p{font-size:17px}.cu .fam .g{grid-template-columns:1fr;gap:28px}.cu .fam .c{min-height:0;display:grid;grid-template-columns:76px 1fr;text-align:left;gap:4px 18px;padding:24px 18px 20px;--r:0deg!important}.cu .fam .c .i{width:76px;height:76px;border-radius:19px;grid-row:1/3}.cu .fam .c b{align-self:end;margin:0}.cu .fam .c span{align-self:start}}
 </style>
 </head>
 <body>
@@ -68,23 +79,21 @@ a.app:focus-visible,a.boton:focus-visible{outline:3px solid #FFB02E;outline-offs
 <svg class="logo-grande" style="flex:1 1 280px;max-width:min(380px,70vw);margin:0 auto" width="100%" viewBox="0 0 100 100" role="img" aria-label="Logo de DagaLab"><g transform="translate(-2 14) scale(.86)"><polygon points="50,50 85.36,35.35 100,50 85.36,64.65" fill="#FFB02E"/><polygon points="50,50 85.36,64.65 85.36,85.36 64.65,85.36" fill="#FA8A35"/><polygon points="50,50 64.65,85.36 50,100 35.35,85.36" fill="#F0624A"/><polygon points="50,50 35.35,85.36 14.64,85.36 14.64,64.65" fill="#E0456B"/><polygon points="50,50 14.64,64.65 0,50 14.64,35.35" fill="#C23D88"/><polygon points="50,50 14.64,35.35 14.64,14.64 35.35,14.64" fill="#923DA8"/><polygon points="50,50 35.35,14.64 50,0 64.65,14.64" fill="#5B3FC4"/><polygon points="50,50 64.65,14.64 85.36,14.64 85.36,35.35" fill="#2F7FC1"/><circle cx="50" cy="50" r="24" fill="#FFFFFF"/><g transform="translate(22.5 25) scale(.5)"><path fill="#2A1E4F" fill-rule="evenodd" d="M30 22H52C70 22 80 34 80 50S70 78 52 78H30ZM43 35V65H52C60 65 66 59 66 50S60 35 52 35Z"/></g><circle cx="49.5" cy="50" r="5" fill="#FFB02E"/></g><circle cx="79" cy="20" r="8" fill="#F0624A"/><circle cx="91" cy="7" r="5" fill="#FFB02E"/><circle cx="66" cy="7" r="4" fill="#923DA8"/></svg>
 </section>
 
-<section id="apps" aria-label="Las apps de DagaLab" style="max-width:1120px;margin:0 auto;padding:24px 24px 16px;box-sizing:border-box">
-<ul class="apps">
-<li><a class="app" href="#agendario"><span class="ico"><img src="img/icono-agendario.svg" alt="" width="84" height="84"></span><b>Agendario</b><span class="txt">Agenda y diario de tus contactos, en tu servidor</span></a></li>
-<li><a class="app" href="#agendario-lite"><span class="ico"><img src="img/icono-agendario-lite.svg" alt="" width="84" height="84"></span><b>Agendario Lite</b><span class="txt">La agenda en tu móvil, sin servidor</span></a></li>
-<li><a class="app" href="#pvemon"><span class="ico"><img src="img/icono-pvemon.svg" alt="" width="84" height="84"></span><b>PVEMon</b><span class="txt">Tu Proxmox de un vistazo, con avisos</span></a></li>
-<li><a class="app" href="#bckmon"><span class="ico"><img src="img/icono-bckmon.svg" alt="" width="84" height="84"></span><b>BCKMon</b><span class="txt">Vigila que tus copias se hagan bien</span></a></li>
-<li><a class="app" href="#atalaya"><span class="ico"><img src="img/icono-atalaya.webp" alt="" width="84" height="84"></span><b>Atalaya</b><span class="txt">PVEMon y BCKMon en tu móvil Android</span></a></li>
-<li><a class="app" href="#mementos"><span class="ico"><img src="img/icono-mementos.webp" alt="" width="84" height="84"></span><b>Mementos</b><span class="txt">Lo que escuchas, ves y lees, hecho recuerdo</span></a></li>
-<li><div class="app pronto"><span class="ico"><img src="img/icono-rebotica.svg" alt="" width="84" height="84"><span class="cinta">Próximamente</span></span><b>Rebotica</b><span class="txt">Tu salud, al día</span></div></li>
-</ul>
-</section>
+<section id="apps" aria-label="Las apps de DagaLab" class="cu"><div class="g">
+<a class="c" href="#agendario" style="--f:#4338CA;--t:#fff;--r:-2.2deg"><img class="i" src="img/icono-agendario.svg" alt=""><b>Agendario</b><span>Agenda y diario de tus contactos, en tu servidor</span></a>
+<a class="c" href="#agendario-lite" style="--f:#FF8D6B;--t:#3A1409;--r:1.6deg;--z:#5B3FC4;--rz:5deg"><img class="i" src="img/icono-agendario-lite.svg" alt=""><b>Agendario Lite</b><span>La agenda en tu móvil, sin servidor</span></a>
+<a class="c" href="#mementos" style="--f:#F2B53F;--t:#173F3C;--r:-1.3deg;--z:#C23D88"><img class="i" src="img/icono-mementos.webp" alt=""><b>Mementos</b><span>Lo que escuchas, ves y lees, hecho recuerdo</span></a>
+<div class="wr"><div class="c" style="--f:#F1E7D2;--t:#3B2A1C;--r:2deg;--z:#5E7E67;--rz:3deg"><img class="i" src="img/icono-rebotica.svg" alt=""><b>Rebotica</b><span>Tu salud, al día</span></div><div class="x x2" aria-hidden="true">&nbsp;</div><div class="x x1">Próximamente</div></div></div>
+<div class="fam"><div class="ci c2"></div><h2 class="ci c1">Familia Centinela</h2><p>Para controlar tus copias y servidores</p><div class="g">
+<a class="c" href="#pvemon" style="--f:#D5F7FF;--t:#082B3A;--r:-1.5deg;--z:#2DE2FF"><img class="i" src="img/icono-pvemon.svg" alt=""><b>PVEMon</b><span>Tu Proxmox de un vistazo, con avisos</span></a>
+<a class="c" href="#bckmon" style="--f:#FFDDBB;--t:#43210B;--r:1.2deg;--z:#E8803A;--rz:4deg"><img class="i" src="img/icono-bckmon.svg" alt=""><b>BCKMon</b><span>Vigila que tus copias se hagan bien</span></a>
+<a class="c" href="#atalaya" style="--f:#E6D5FF;--t:#2C1258;--r:-1deg;--z:#B26BFF"><img class="i" src="img/icono-atalaya.webp" alt=""><b>Atalaya</b><span>PVEMon y BCKMon en tu móvil Android</span></a></div></div></section>
 
 <div aria-hidden="true" style="height:182px;margin:-1px 0;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#FFFFFF,#EEF0FF)"><span style="width:14px;height:14px;border-radius:50%;background:#F0624A"></span><span style="width:9px;height:9px;border-radius:50%;background:#FFB02E;transform:translateY(-12px)"></span><span style="width:7px;height:7px;border-radius:50%;background:#923DA8;transform:translateY(4px)"></span></div>
 
 <section id="agendario" style="background:#EEF0FF;padding:32px 24px 40px"><div style="max-width:1072px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
 <div style="display:flex;align-items:center;gap:16px"><img src="img/icono-agendario.svg" alt="Icono de Agendario" width="64" height="64" style="width:64px;height:64px;border-radius:16px;flex:none"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:clamp(30px,6vw,40px);color:#4338CA">Agendario</h2></div><p style="margin:0;color:#4B4468;font-size:20px;max-width:40em">Agenda + diario: contactos, llamadas, apuntes, citas, fechas importantes y regalos, para que no se te escape nada.</p><div style="display:flex;justify-content:center;align-items:flex-start;gap:clamp(10px,2.5vw,32px)"><img src="img/agendario-contactos.webp" alt="Lista de contactos en Agendario" style="flex:1 1 0;min-width:0;max-width:260px;height:auto;border-radius:24px;box-shadow:0 18px 40px -18px rgba(20,16,60,.45)"><img src="img/agendario-ficha.webp" alt="Ficha de un contacto" style="flex:1 1 0;min-width:0;max-width:260px;height:auto;border-radius:24px;box-shadow:0 18px 40px -18px rgba(20,16,60,.45)"><img src="img/agendario-fechas.webp" alt="Calendario de fechas y citas" style="flex:1 1 0;min-width:0;max-width:260px;height:auto;border-radius:24px;box-shadow:0 18px 40px -18px rgba(20,16,60,.45)"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:24px"><article style="background:#FFFFFF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:14px"><img src="img/icono-agendario.svg" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:12px;flex:none"><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;color:#4338CA">Agendario</h3></div><p style="margin:0;color:#4B4468;">Todo el poder en tu propio servidor. App para Android, versión web instalable en Mac y Windows. Comparte tus listas de regalos. Tus contactos, tu servidor.</p><a class="boton" href="/agendario/" style="--b:#4338CA;--t:#fff">Conocer Agendario →</a></article>
-<article id="agendario-lite" style="background:#FFFFFF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:14px"><img src="img/icono-agendario-lite.svg" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:12px;flex:none"><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;color:#A8432F">Agendario Lite <span style="font-size:14px;background:#F5F3FA;color:#2A1E4F;border-radius:999px;padding:4px 10px;vertical-align:middle;white-space:nowrap;display:inline-block">Sin servidor</span></h3></div><p style="margin:0;color:#4B4468;">Todo en tu móvil, sin servidores, sin complicaciones… sin todas las funciones. Pronto en la Play Store.</p><a class="boton" href="/agendario-lite/" style="--b:#A8432F;--t:#fff">Saber más →</a></article>
+<article id="agendario-lite" style="background:#FFFFFF;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:14px"><img src="img/icono-agendario-lite.svg" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:12px;flex:none"><h3 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:26px;color:#A8432F">Agendario Lite <span style="font-size:14px;background:#F5F3FA;color:#2A1E4F;border-radius:999px;padding:4px 10px;vertical-align:middle;white-space:nowrap;display:inline-block">Sin servidor</span></h3></div><p style="margin:0;color:#4B4468;">Todo en tu móvil, sin servidores, sin complicaciones… sin todas las funciones. Ya en Google Play.</p><a class="boton" href="/agendario-lite/" style="--b:#A8432F;--t:#fff">Saber más →</a></article>
 </div>
 </div></section>
 
