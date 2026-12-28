@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebotica · Tu salud, al día. App de medicación en beta</title>
+<meta name="description" content="App Android de medicación y salud: avisos de cada toma, botiquín escaneando las cajas, insulina y glucosa, citas médicas e informe para el médico. En beta.">
+<link rel="canonical" href="https://dagalab.es/rebotica/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="DagaLab">
+<meta property="og:title" content="Rebotica · Tu salud, al día. App de medicación en beta">
+<meta property="og:description" content="App Android de medicación y salud: avisos de cada toma, botiquín escaneando las cajas, insulina y glucosa, citas médicas e informe para el médico. En beta.">
+<meta property="og:url" content="https://dagalab.es/rebotica/">
+<meta property="og:image" content="https://dagalab.es/rebotica/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Rebotica", "description": "App Android de medicación y salud: avisos de cada toma, botiquín escaneando las cajas, insulina y glucosa, citas médicas e informe para el médico. En beta.", "applicationCategory": "HealthApplication", "operatingSystem": "Android 8.0 o posterior", "inLanguage": "es", "url": "https://dagalab.es/rebotica/", "image": "https://dagalab.es/rebotica/img/og.jpg", "publisher": {"@type": "Organization", "name": "DagaLab", "url": "https://dagalab.es/"}}</script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>.pill{display:flex;align-items:center;gap:8px;width:fit-content;background:#fff;color:#2A1E4F;border:1px solid #dde1ee;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600;font-size:15px}.pill img{width:28px;height:28px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#F9F8F3;color:#1D1B18;font:400 17px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.15;margin:0}a{color:#A8461F}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}header.w{padding-top:18px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center;padding-top:24px;padding-bottom:56px}
+.hero h1{font-size:clamp(44px,9vw,72px);color:#1F3A2A}.lema{font-size:24px;font-weight:600;color:#A8461F;margin:6px 0 16px}
+.beta{font:600 15px Inter,sans-serif;background:#FBE3D6;color:#5A2309;border-radius:999px;padding:4px 12px;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:999px;background:#3F6450;color:#fff;border:2px solid #3F6450;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn.sec{background:transparent;color:#1F3A2A}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.movil{background:#1D1B18;border-radius:34px;padding:10px;max-width:300px;width:100%;justify-self:center;box-shadow:0 30px 50px -28px rgba(31,58,42,.6)}
+.pan{background:#F9F8F3;border-radius:26px;padding:16px 14px 20px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4}
+.pan .top{display:flex;justify-content:space-between;align-items:center;font:700 19px 'Space Grotesk',sans-serif}
+.pan .t{background:#fff;border-radius:16px;padding:12px;box-shadow:0 4px 14px -10px #000}.pan .ok{background:#DCF1E0;color:#14522A}
+.pan .b{display:inline-block;background:#3F6450;color:#fff;border-radius:999px;padding:6px 14px;margin-top:8px;font-weight:600}
+section{padding:48px 0}section h2{font-size:clamp(28px,5vw,38px);color:#1F3A2A;margin-bottom:20px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
+.c{background:#fff;border:1px solid #E6E2D6;border-radius:22px;padding:22px}.c i{font-style:normal;font-size:30px;display:block}.c h3{font-size:20px;margin:8px 0 4px;color:#1F3A2A}.c p{margin:0;color:#4d4a42}
+.verde{background:#1F3A2A;color:#F9F8F3}.verde h2{color:#D3E5D8}.verde a{color:#FBE3D6}
+.lista{margin:0;padding-left:20px}.lista li{margin:6px 0}
+form{background:#fff;border:1px solid #E6E2D6;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px;max-width:620px}
+label{font-weight:600;display:flex;flex-direction:column;gap:6px}textarea{font:inherit;padding:12px;border:2px solid #D3E5D8;border-radius:14px;min-height:120px}
+.nota{font-size:14px;color:#6b675d;margin:0}
+footer{padding:32px 20px;text-align:center;font-size:15px;background:#D3E5D8;color:#1F3A2A}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-bottom:28px}section{padding:34px 0}}
+</style>
+</head>
+<body>
+<header class="w"><a class="pill" href="/" title="Un proyecto de DagaLab"><span>Parte de</span><img src="/img/dagalab.svg" alt="" width="30" height="30"><b>DagaLab</b></a></header>
+<main>
+<div class="w hero"><div>
+<img src="img/icono.svg" alt="Icono de Rebotica" width="96" height="96">
+<h1>Rebotica <span class="beta">Beta</span></h1>
+<p class="lema">Tu salud, al día.</p>
+<p>Mi app para no perderme con la medicación: qué toca, cuánto queda y qué contarle al médico. Para Android, con todo guardado en tu móvil.</p>
+<div class="row"><a class="btn" href="mailto:rebotica@dagalab.es?subject=Quiero%20probar%20Rebotica&amp;body=Hola%2C%20quiero%20probar%20Rebotica.%20Mi%20m%C3%B3vil%20es%3A%20">Quiero probarla</a><a class="btn sec" href="#sugerencias">Enviar una idea</a></div>
+</div>
+<div class="movil" role="img" aria-label="Ejemplo de la pantalla de hoy en Rebotica"><div class="pan" aria-hidden="true">
+<div class="top"><img src="img/icono.svg" alt="" width="34" height="34">Hoy<span>👤</span></div>
+<div class="t ok">Buenos días<br><b>✓ Todo al día</b></div>
+<div class="t"><b>14:00 · 🍽️ Almuerzo</b><br>💊 Vitamina D · 1 cápsula<br>💊 Omega 3 · 1 cápsula<br><span class="b">Tomar todas</span></div>
+<div class="t"><b>21:00 · 🌙 Cena</b><br>💊 Magnesio · 1 comprimido</div>
+</div></div></div>
+
+<section><div class="w"><h2>Lo que ya hace</h2><div class="g"><article class="c"><i aria-hidden="true">⏰</i><h3>Avisos de cada toma</h3><p>Aviso normal, alarma o sin aviso, con horas distintas según el día. Si coinciden varias, las marcas de un toque.</p></article><article class="c"><i aria-hidden="true">📦</i><h3>Escanea la caja</h3><p>Lee el código, sabe cuántas unidades te quedan, cuándo caduca y cuándo toca reponer.</p></article><article class="c"><i aria-hidden="true">💉</i><h3>Plumas e insulina</h3><p>Dosis, punto de pinchazo y glucosa. Cuenta lo que queda en cada pluma.</p></article><article class="c"><i aria-hidden="true">📈</i><h3>Glucosa</h3><p>Lectura del sensor con LibreLinkUp (conexión no oficial) y una estimación orientativa de la HbA1c.</p></article><article class="c"><i aria-hidden="true">📅</i><h3>Citas médicas</h3><p>Con avisos y lo que tienes que llevar, sincronizadas con el calendario del móvil que tú elijas.</p></article><article class="c"><i aria-hidden="true">📄</i><h3>Informe para el médico</h3><p>Un PDF con tu medicación, las tomas anotadas y la glucosa.</p></article><article class="c"><i aria-hidden="true">🧩</i><h3>Widgets</h3><p>La próxima toma, la glucosa y lo que hay que reponer, sin abrir la app.</p></article><article class="c"><i aria-hidden="true">📥</i><h3>Trae tus datos</h3><p>Importa la hoja de tratamiento de ClicSalud+ (Andalucía) y el historial de MyTherapy.</p></article><article class="c"><i aria-hidden="true">👨‍👩‍👧</i><h3>Varias personas</h3><p>Cada una con su botiquín y, si quiere, con PIN o huella.</p></article></div></div></section>
+
+<section class="verde"><div class="w"><h2>Tus datos, en tu móvil</h2>
+<ul class="lista"><li>Sin cuenta, sin servidor, sin anuncios y sin analítica.</li>
+<li>La app solo sale a internet para consultar medicamentos en CIMA (AEMPS) y, si lo conectas, tu sensor en LibreLinkUp.</li>
+<li>La copia de seguridad va donde tú digas y se puede cifrar. Si eliges un calendario sincronizado, las citas viajan con él.</li></ul>
+<p><a href="/rebotica/privacidad/">Política de privacidad</a></p></div></section>
+
+<section><div class="w"><h2>Lo que viene</h2><div class="g">
+<article class="c"><i aria-hidden="true">🪪</i><h3>Ficha médica</h3><p>Tus datos de salud importantes en una página.</p></article>
+<article class="c"><i aria-hidden="true">▶️</i><h3>Google Play</h3><p>Primero hay que pasar la prueba cerrada. ¿La quieres antes que Mementos? <a href="/batalla/">Vota en la batalla</a>.</p></article>
+<article class="c"><i aria-hidden="true">🍏</i><h3>iPhone</h3><p>Más adelante.</p></article>
+</div>
+<p class="nota" style="margin-top:16px">Rebotica registra y avisa; no calcula ni recomienda dosis, no es un producto sanitario y no sustituye a tu médico ni a tu farmacéutico.</p></div></section>
+
+<section id="sugerencias"><div class="w"><h2>¿Qué le falta?</h2>
+<form id="f"><label for="m">Tu sugerencia<textarea id="m" required placeholder="Lo que echas en falta, lo que cambiarías…"></textarea></label>
+<button class="btn" type="submit">Enviar por correo</button>
+<p class="nota">Se abre tu programa de correo con el mensaje para <a href="mailto:rebotica@dagalab.es">rebotica@dagalab.es</a>. No incluyas datos de salud.</p></form></div></section>
+</main>
+<footer>Rebotica · Parte de <a href="/">DagaLab</a> · <a href="/rebotica/privacidad/">Privacidad</a> · <a href="https://dagarin.es">dagarin.es</a></footer>
+<script>
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();location.href='mailto:rebotica@dagalab.es?subject='+encodeURIComponent('Sugerencia para Rebotica')+'&body='+encodeURIComponent(document.getElementById('m').value)})
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import re,os,shutil,glob,html,sys
+import re,os,shutil,glob,html,sys,json
 # Las webs, imágenes y manuales salen de los repositorios de cada proyecto, clonados junto a este:
 # agendario (main), agendario en la rama lite (carpeta ag-lite), pvemon y mementos.
 O=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S=os.environ.get("REPOS",os.path.dirname(O))
@@ -15,6 +15,13 @@ def links(s):
     return s.replace("https://dagalab.es/","/")
 def sin_comentario(s):
     return re.sub(r"^\s*<!--.*?-->","",s,count=1,flags=re.S)
+def seo(lang,title,desc,url):
+    ld={"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":"https://dagalab.es"+url,"inLanguage":lang,"publisher":{"@type":"Organization","name":"DagaLab","url":"https://dagalab.es/"}}
+    return f'''
+<meta property="og:type" content="website">
+<meta property="og:description" content="{desc}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>'''
 def page(body,lang,title,desc,url,extra=""):
     return f'''<!doctype html>
 <html lang="{lang}">
@@ -26,7 +33,7 @@ def page(body,lang,title,desc,url,extra=""):
 <link rel="canonical" href="https://dagalab.es{url}">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="{title}">
-<meta property="og:url" content="https://dagalab.es{url}">
+<meta property="og:url" content="https://dagalab.es{url}">{seo(lang,title,desc,url)}
 <meta property="og:image" content="https://dagalab.es/img/og.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>html{{scroll-behavior:smooth}}body{{margin:0}}{extra}</style>
