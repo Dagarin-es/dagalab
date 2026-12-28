@@ -67,6 +67,7 @@ if "mementos" in SEL:
     os.makedirs(O+"/mementos/manual",exist_ok=True)
     shutil.copy(S+"/mementos/landing/manual/Mementos-Manual.pdf",O+"/mementos/manual/")
     s=sin_comentario(open(S+"/mementos/landing/mementos.html",encoding="utf-8").read())
+    put(O+"/mementos/privacidad/index.html",links(open(S+"/mementos/landing/privacidad/index.html",encoding="utf-8").read()))
     put(O+"/mementos/index.html",page(links(s),"es","Mementos · Lo que escuchas, ves y lees, convertido en recuerdos","Podcasts, música, series, películas y libros en una app, con diario y resumen.","/mementos/"))
 # PVEMon y BCKMon
 if "pvemon" in SEL:
