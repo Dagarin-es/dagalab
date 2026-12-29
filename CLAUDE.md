@@ -10,6 +10,7 @@ Sitio estático en GitHub Pages (rama main, raíz). Este repositorio es público
 - Todas las páginas llevan arriba la pastilla «Parte de DagaLab» con enlace a la portada. El pie puede seguir enlazando a dagarin.es.
 - /rebotica/ y /batalla/ (votación Mementos vs Rebotica) se editan aquí. La votación usa un Apps Script cuya dirección va en `CONTADOR` (batalla/index.html).
 - SEO: cada página con título, descripción, canonical, Open Graph, tarjeta de Twitter y JSON-LD (`seo()` en migrar.py para las generadas). Página nueva = añadirla a sitemap.xml.
+- Google Search Console: propiedad de dominio `dagalab.es` (cuenta de Daniel). El JSON-LD es `WebPage`, no `SoftwareApplication`: Google exige valoraciones para ese tipo y sin ellas lo marca como error. Agendario es/en van enlazadas con `hreflang` (`IDIOMAS` en migrar.py).
 - No borrar CNAME ni .nojekyll. Responder a Daniel en español.
 - No tocar nada de dagarin.es (el blog) sin que Daniel lo pida.
 
