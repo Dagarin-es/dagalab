@@ -93,12 +93,16 @@ footer{padding:32px 20px;text-align:center;font-size:15px;background:#D3E5D8;col
 </div>
 </div></section>
 
+<section id="manuales"><div class="w"><h2>Manuales</h2>
+<p>Describen la próxima versión: puede que alguna cosa aún no esté en la que tengas.</p>
+<div class="row"><a class="btn" href="/rebotica/manual/rebotica-manual.pdf">Manual completo (PDF)</a><a class="btn sec" href="/rebotica/manual/rebotica-manual-modo-sencillo.pdf">Modo sencillo (PDF)</a></div></div></section>
+
 <section id="sugerencias"><div class="w"><h2>¿Qué le falta?</h2>
 <form id="f"><label for="m">Tu sugerencia<textarea id="m" required placeholder="Lo que echas en falta, lo que cambiarías…"></textarea></label>
 <button class="btn" type="submit">Enviar por correo</button>
 <p class="nota">Se abre tu programa de correo con el mensaje para <a href="mailto:rebotica@dagalab.es">rebotica@dagalab.es</a>. No incluyas datos de salud.</p></form></div></section>
 </main>
-<footer>Rebotica · Parte de <a href="/">DagaLab</a> · <a href="/rebotica/privacidad/">Privacidad</a> · <a href="https://dagarin.es">dagarin.es</a></footer>
+<footer>Rebotica · Parte de <a href="/">DagaLab</a> · <a href="#manuales">Manuales</a> · <a href="/rebotica/privacidad/">Privacidad</a> · <a href="https://dagarin.es">dagarin.es</a></footer>
 <script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();location.href='mailto:rebotica@dagalab.es?subject='+encodeURIComponent('Sugerencia para Rebotica')+'&body='+encodeURIComponent(document.getElementById('m').value)})
 </script>
